@@ -1,0 +1,23 @@
+# dependências e compilação
+node_modules/
+.next/
+out/
+coverage/
+*.tsbuildinfo
+next-env.d.ts
+
+# segredos: só o .env.example vai para o git
+.env*
+!.env.example
+
+# ferramentas locais
+.claude/
+.vercel/
+supabase/.temp/
+
+# arquivos de origem que ficam só na máquina (as logos usadas estão em public/brand)
+/Nekt-Manual-de-Marca.pdf
+/tribuzana-marca-*.png
+
+.DS_Store
+Thumbs.db

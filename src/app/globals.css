@@ -1,0 +1,118 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Cores da marca: turquesa #00C7CC, azul-marinho #343466, neutros #FAF9F7 e
+ * #F0EFED, grafite #1A1A19 e cinza #8C8B88.
+ * O cinza #8C8B88 não atinge o contraste AA em texto pequeno, por isso o texto
+ * secundário usa um tom mais escuro; o original fica nos eixos dos gráficos.
+ * O contraste é conferido em src/lib/contraste.test.ts.
+ */
+:root {
+  --radius: 0.75rem;
+
+  --background: #faf9f7;
+  --foreground: #1a1a19;
+  --card: #ffffff;
+  --card-foreground: #1a1a19;
+  --popover: #ffffff;
+  --popover-foreground: #1a1a19;
+  --primary: #343466;
+  --primary-foreground: #faf9f7;
+  --secondary: #f0efed;
+  --secondary-foreground: #1a1a19;
+  --muted: #f0efed;
+  --muted-foreground: #62615e;
+  --accent: #00c7cc;
+  --accent-foreground: #1a1a19;
+  --destructive: #b42318;
+  --success: #1a6e3d;
+  --border: #e2e1de;
+  --input: #8c8b88;
+  --ring: #007f83;
+
+  --chart-atual: #343466;
+  --chart-anterior: #c9c9dd;
+  --chart-linha: #00c7cc;
+  --chart-eixo: #8c8b88;
+}
+
+.dark {
+  --background: #15151f;
+  --foreground: #faf9f7;
+  --card: #1f1f31;
+  --card-foreground: #faf9f7;
+  --popover: #1f1f31;
+  --popover-foreground: #faf9f7;
+  --primary: #00c7cc;
+  --primary-foreground: #15151f;
+  --secondary: #28283f;
+  --secondary-foreground: #faf9f7;
+  --muted: #28283f;
+  --muted-foreground: #b6b5c6;
+  --accent: #00c7cc;
+  --accent-foreground: #15151f;
+  --destructive: #ff8f85;
+  --success: #6fd89a;
+  --border: #34344f;
+  --input: #77769a;
+  --ring: #00c7cc;
+
+  --chart-atual: #8f8fd0;
+  --chart-anterior: #484870;
+  --chart-linha: #00c7cc;
+  --chart-eixo: #9d9cae;
+}
+
+@theme inline {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-success: var(--success);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-atual: var(--chart-atual);
+  --color-chart-anterior: var(--chart-anterior);
+  --color-chart-linha: var(--chart-linha);
+  --color-chart-eixo: var(--chart-eixo);
+  --color-marinho: #343466;
+  --color-turquesa: #00c7cc;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-variant-numeric: tabular-nums;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+}
