@@ -39,6 +39,15 @@ const textos: [string, string][] = [
   ["destructive", "card"],
   ["success", "background"],
   ["success", "card"],
+  ["warning", "card"],
+  ["warning", "background"],
+  ["destructive", "destructive-soft"],
+  ["success", "success-soft"],
+  ["warning", "warning-soft"],
+  ["success", "muted"],
+  ["destructive", "muted"],
+  ["ring", "card"],
+  ["ring", "muted"],
 ];
 
 // bordas de campos e indicador de foco: 3:1

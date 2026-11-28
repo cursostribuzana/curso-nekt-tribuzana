@@ -4,6 +4,14 @@ const nextConfig: NextConfig = {
   // Há outros projetos acima desta pasta; a raiz é esta.
   turbopack: { root: __dirname },
   poweredByHeader: false,
+  // o gerador de PDF precisa levar o Chromium junto na Vercel
+  serverExternalPackages: ["@sparticuz/chromium", "playwright-core"],
+  outputFileTracingIncludes: {
+    // em padrão glob, colchetes não valem como texto: por isso o asterisco
+    "/api/relatorios/*/pdf": ["./node_modules/@sparticuz/chromium/bin/**"],
+  },
+  // o envio da logo (até 2 MB) passa do limite padrão de 1 MB das ações
+  experimental: { serverActions: { bodySizeLimit: "3mb" } },
   async headers() {
     return [
       {

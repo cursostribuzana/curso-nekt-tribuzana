@@ -28,6 +28,23 @@ describe("sem login", () => {
   );
 });
 
+describe("convite", () => {
+  it.each([anonimo, semAcesso, admin, cliente])("abre a página do link para %o", (sessao) => {
+    expect(decidirAcesso("/convite", sessao)).toEqual(permitir);
+  });
+
+  it("só deixa criar senha quem tem sessão", () => {
+    expect(decidirAcesso("/convite/senha", anonimo)).toEqual(para("/login"));
+    expect(decidirAcesso("/convite/senha", semAcesso)).toEqual(permitir);
+    expect(decidirAcesso("/convite/senha", cliente)).toEqual(permitir);
+  });
+
+  it("não libera endereços parecidos", () => {
+    expect(decidirAcesso("/convites", anonimo)).toEqual(para("/login"));
+    expect(decidirAcesso("/convite/outra", anonimo)).toEqual(para("/login"));
+  });
+});
+
 describe("usuário sem acesso", () => {
   it.each(["/", "/login", "/visao-geral", "/clientes/conexorama"])(
     "manda %s para o aviso",

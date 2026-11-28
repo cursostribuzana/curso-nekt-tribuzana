@@ -3,6 +3,8 @@ node_modules/
 .next/
 out/
 coverage/
+test-results/
+playwright-report/
 *.tsbuildinfo
 next-env.d.ts
 
@@ -17,7 +19,11 @@ supabase/.temp/
 
 # arquivos de origem que ficam só na máquina (as logos usadas estão em public/brand)
 /Nekt-Manual-de-Marca.pdf
-/tribuzana-marca-*.png
+/*.png
+/*.txt
 
 .DS_Store
 Thumbs.db
+
+# esboços com números reais dos clientes (o repositório é público)
+docs/proposta-visual/

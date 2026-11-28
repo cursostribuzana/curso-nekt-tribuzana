@@ -2,6 +2,7 @@
 -- Teste de isolamento por papel. Rodar depois das migrações 01 a 06.
 -- Tudo acontece numa transação desfeita no final: nada fica gravado.
 -- Se alguma regra falhar, o script para com a mensagem "FALHOU: ...".
+-- As conferências não dependem de quantos registros reais já existem.
 -- =====================================================================
 begin;
 
@@ -76,11 +77,24 @@ begin
   assert (select count(*) from public.configuracoes) = 0, 'FALHOU: cliente lê configurações';
   assert (select count(*) from public.ia_geracoes) = 0, 'FALHOU: cliente lê custos';
   assert (select count(*) from public.saude_acesso()) = 0, 'FALHOU: cliente usa a verificação de saúde';
-  assert (select count(*) from public.relatorios) = 2,
-    'FALHOU: cliente deve ver só o final da empresa e o próprio rascunho';
-  assert (select count(*) from storage.objects where bucket_id = 'logos') = 1,
+  assert (select count(*) from public.relatorios
+          where id in ('aaaaaaaa-0000-0000-0000-000000000001', 'aaaaaaaa-0000-0000-0000-000000000003')) = 2,
+    'FALHOU: cliente não vê o final da empresa ou o próprio rascunho';
+  assert not exists (
+    select 1 from public.relatorios
+    where cliente_id <> 'conexorama'
+       or (status <> 'final' and criado_por is distinct from '33333333-3333-3333-3333-333333333333')
+  ), 'FALHOU: cliente vê relatório de outra empresa ou rascunho de outra pessoa';
+  assert exists (select 1 from storage.objects where bucket_id = 'logos' and name = 'conexorama/teste.png'),
+    'FALHOU: cliente não vê a logo da própria empresa';
+  assert not exists (select 1 from storage.objects
+                     where bucket_id = 'logos' and name not like 'conexorama/%'),
     'FALHOU: cliente lista logos de outras empresas';
-  assert (select count(*) from storage.objects where bucket_id = 'relatorios') = 1,
+  assert exists (select 1 from storage.objects
+                 where bucket_id = 'relatorios' and name = 'conexorama/teste.pdf'),
+    'FALHOU: cliente não vê o PDF final da própria empresa';
+  assert not exists (select 1 from storage.objects
+                     where bucket_id = 'relatorios' and name not like 'conexorama/%'),
     'FALHOU: cliente vê PDF de outra empresa';
 
   update public.relatorios set textos = '{"ia_semana_resumo":"ok"}'
@@ -108,6 +122,44 @@ begin
   begin
     delete from public.ads_campanhas_diario;
     raise exception 'FALHOU: cliente apaga dados da Nekt';
+  exception when insufficient_privilege then null;
+  end;
+
+  -- relatórios: criar, finalizar, anexar PDF e registrar custos é só do servidor
+  begin
+    insert into public.relatorios (cliente_id, tipo, periodo_inicio, periodo_fim, criado_por_nome)
+    values ('conexorama', 'mensal', '2000-01-01', '2000-01-31', 'Cliente teste');
+    raise exception 'FALHOU: cliente cria relatório direto no banco';
+  exception when insufficient_privilege then null;
+  end;
+
+  begin
+    update public.relatorios set pdf_path = 'conexorama/outro.pdf'
+      where id = 'aaaaaaaa-0000-0000-0000-000000000003';
+    raise exception 'FALHOU: cliente troca o arquivo do relatório';
+  exception when insufficient_privilege then null;
+  end;
+
+  begin
+    update public.relatorios set dados = '{}' where id = 'aaaaaaaa-0000-0000-0000-000000000003';
+    raise exception 'FALHOU: cliente altera os números do relatório';
+  exception when insufficient_privilege then null;
+  end;
+
+  update public.relatorios set textos = '{}' where id = 'aaaaaaaa-0000-0000-0000-000000000001';
+  get diagnostics linhas = row_count;
+  assert linhas = 0, 'FALHOU: cliente edita relatório final';
+
+  begin
+    insert into public.ia_geracoes (cliente_id, tipo, sucesso, modelo)
+    values ('conexorama', 'inicial', false, 'modelo/teste');
+    raise exception 'FALHOU: cliente grava no registro de custos';
+  exception when insufficient_privilege then null;
+  end;
+
+  begin
+    insert into storage.objects (bucket_id, name) values ('relatorios', 'conexorama/forjado.pdf');
+    raise exception 'FALHOU: cliente envia PDF';
   exception when insufficient_privilege then null;
   end;
 end
@@ -175,6 +227,19 @@ begin
     'FALHOU: verba proporcional';
 
   update public.clientes set nome_exibicao = nome_exibicao where cliente_id = 'conexorama';
+
+  begin
+    insert into public.relatorios (cliente_id, tipo, periodo_inicio, periodo_fim, criado_por_nome)
+    values ('conexorama', 'mensal', '2000-01-01', '2000-01-31', 'Agência teste');
+    raise exception 'FALHOU: agência cria relatório direto no banco';
+  exception when insufficient_privilege then null;
+  end;
+
+  begin
+    insert into storage.objects (bucket_id, name) values ('relatorios', 'conexorama/forjado.pdf');
+    raise exception 'FALHOU: agência envia PDF';
+  exception when insufficient_privilege then null;
+  end;
 
   begin
     update public.clientes set ativo = false where cliente_id = 'conexorama';

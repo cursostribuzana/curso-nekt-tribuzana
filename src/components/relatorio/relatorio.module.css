@@ -1,0 +1,458 @@
+/*
+ * Páginas do relatório: 960 × 540, nas medidas dos templates da agência.
+ * Cores fixas: o relatório não acompanha o tema claro/escuro do painel.
+ */
+
+/* Inter completa: a versão web não traz ▲ ▼ ↗, e o servidor do PDF não tem outras fontes. */
+@font-face {
+  font-family: "Inter Relatorio";
+  src: url("/fonts/Inter-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-display: block;
+}
+
+@font-face {
+  font-family: "Inter Relatorio";
+  src: url("/fonts/Inter-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-display: block;
+}
+
+@font-face {
+  font-family: "Inter Relatorio";
+  src: url("/fonts/Inter-SemiBold.woff2") format("woff2");
+  font-weight: 600;
+  font-display: block;
+}
+
+@font-face {
+  font-family: "Inter Relatorio";
+  src: url("/fonts/Inter-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-display: block;
+}
+
+.pagina {
+  --marinho: #343466;
+  --turquesa: #00c7cc;
+  --turquesa-claro: #dff6f7;
+  --turquesa-texto: #00747a;
+  --fundo: #faf9f7;
+  --neutro: #f0efed;
+  --linha: #e4e3df;
+  --grafite: #1a1a19;
+  --cinza: #6f6e6b;
+  --cinza-claro: #8c8b88;
+  --bom: #137a42;
+  --ruim: #bd2b2b;
+
+  position: relative;
+  width: 960px;
+  height: 540px;
+  overflow: hidden;
+  background: var(--fundo);
+  color: var(--grafite);
+  font-family: "Inter Relatorio", Arial, sans-serif;
+  font-size: 12px;
+  line-height: 1.35;
+  text-align: left;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.pagina *,
+.pagina *::before,
+.pagina *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+.caixa {
+  position: absolute;
+}
+
+/* cabeçalho das páginas internas */
+.capsula {
+  display: inline-block;
+  border-radius: 999px;
+  background: var(--neutro);
+  color: var(--grafite);
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 20px;
+  padding: 0 10px !important;
+  white-space: nowrap;
+}
+
+.etiqueta {
+  composes: capsula;
+  background: var(--turquesa-claro);
+  color: var(--turquesa-texto);
+  font-weight: 600;
+}
+
+.titulo {
+  position: absolute;
+  left: 43px;
+  top: 58px;
+  width: 874px;
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 44px;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.titulo span {
+  color: var(--cinza-claro);
+}
+
+.titulo i {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-left: 5px !important;
+  background: var(--turquesa);
+}
+
+.subtitulo {
+  position: absolute;
+  left: 43px;
+  top: 103px;
+  width: 874px;
+  color: var(--cinza);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.marca {
+  position: absolute;
+  left: 43px;
+  top: 500px;
+  width: 80px;
+  height: 20px;
+  object-fit: contain;
+  object-position: left center;
+}
+
+.rodape {
+  position: absolute;
+  left: 200px;
+  top: 503px;
+  width: 668px;
+  color: var(--cinza-claro);
+  font-size: 9.5px;
+  line-height: 16px;
+  text-align: right;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.numeroDaPagina {
+  position: absolute;
+  right: 44px;
+  top: 503px;
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 16px;
+}
+
+/* capa */
+.capa {
+  composes: pagina;
+  background: var(--marinho);
+  color: #fff;
+}
+
+.nomeDoCliente {
+  position: absolute;
+  left: 43px;
+  top: 190px;
+  width: 533px;
+  height: 112px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  font-size: 40px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  overflow: hidden;
+}
+
+.logoDoCliente {
+  position: absolute;
+  left: 737px;
+  top: 398px;
+  width: 180px;
+  height: 92px;
+  border-radius: 10px;
+  background: #fff;
+  padding: 14px 18px !important;
+}
+
+.logoDoCliente img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* cartões */
+.cartao {
+  position: absolute;
+  overflow: hidden;
+  border: 1px solid var(--linha);
+  border-radius: 10px;
+  background: #fff;
+  padding: 10px 15px !important;
+}
+
+.cartaoDestaque {
+  composes: cartao;
+  background: var(--turquesa-claro);
+  border-color: #bfe9eb;
+}
+
+.cartaoCinza {
+  composes: cartao;
+  border-color: transparent;
+  background: var(--neutro);
+  padding: 5px 15px !important;
+}
+
+.rotulo {
+  color: var(--cinza);
+  font-size: 10.5px;
+  line-height: 15px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.valor {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.variacao {
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 15px;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.variacao small {
+  margin-left: 4px !important;
+  color: var(--cinza-claro);
+  font-size: 9.5px;
+  font-weight: 400;
+}
+
+.meta {
+  margin-top: 2px !important;
+  color: var(--cinza);
+  font-size: 9.5px;
+  line-height: 13px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.bom {
+  color: var(--bom);
+}
+
+.ruim {
+  color: var(--ruim);
+}
+
+.neutro {
+  color: var(--marinho);
+}
+
+/* textos de análise: a caixa tem tamanho fixo e a fonte se ajusta */
+.analise {
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.vazio {
+  composes: analise;
+  color: var(--cinza-claro);
+  font-style: italic;
+}
+
+.lista {
+  composes: analise;
+  white-space: normal;
+}
+
+.lista p {
+  padding-left: 1.25em !important;
+  text-indent: -1.25em;
+}
+
+.lista p.marcador {
+  padding-left: 0.72em !important;
+  text-indent: -0.72em;
+}
+
+.lista p + p {
+  margin-top: 0.45em !important;
+}
+
+.tituloDaSecao {
+  position: absolute;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--marinho);
+  line-height: 18px;
+}
+
+/* tabelas */
+.tabela {
+  position: absolute;
+  border-collapse: separate;
+  border-spacing: 0;
+  table-layout: fixed;
+  border: 1px solid var(--linha);
+  border-radius: 8px;
+  overflow: hidden;
+  background: #fff;
+  font-variant-numeric: tabular-nums;
+}
+
+.tabela th {
+  background: var(--marinho);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 600;
+  text-align: right;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.tabela th,
+.tabela td {
+  padding: 0 8px !important;
+  border-bottom: 1px solid var(--linha);
+}
+
+.tabela tr:last-child td {
+  border-bottom: 0;
+}
+
+.tabela td {
+  font-size: 11px;
+  text-align: right;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tabela th:first-child,
+.tabela td:first-child {
+  text-align: left;
+}
+
+.tabela td:first-child {
+  font-weight: 600;
+}
+
+.tabela .destaque {
+  background: var(--turquesa-claro);
+}
+
+.tabela th.destaque {
+  background: var(--turquesa);
+  color: var(--grafite);
+}
+
+/* origens e buscas: até 2 linhas */
+.nomeLongo {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  white-space: normal;
+  line-height: 14px;
+}
+
+.linhaFinal td {
+  background: var(--neutro);
+  font-weight: 700;
+}
+
+/* painel escuro dos próximos passos */
+.painel {
+  composes: caixa;
+  left: 43px;
+  top: 142px;
+  width: 280px;
+  height: 340px;
+  border-radius: 12px;
+  background: var(--marinho);
+  color: #fff;
+  padding: 24px 25px !important;
+}
+
+.painel h3 {
+  font-weight: 700;
+  font-size: 24px;
+  line-height: 30px;
+}
+
+.painel h3 span {
+  display: block;
+  color: var(--turquesa);
+}
+
+.painel p {
+  position: absolute;
+  left: 25px;
+  right: 25px;
+  bottom: 26px;
+  color: #c9c9dd;
+  font-size: 11px;
+  line-height: 17px;
+}
+
+/* nomes longos: até 3 linhas com reticências */
+.nomeDaCampanha {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 18px;
+}
+
+.grafico {
+  position: absolute;
+  display: block;
+  overflow: visible;
+}
+
+.semDados {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  background: var(--neutro);
+  color: var(--cinza);
+  text-align: center;
+}

@@ -45,9 +45,15 @@ export function decidirAcesso(caminho: string, sessao: Sessao): Decisao {
   // O Next trata maiúsculas e barras repetidas de formas variadas; compara normalizado.
   const rota = caminho.toLowerCase().replace(/\/{2,}/g, "/").replace(/(.)\/$/, "$1");
 
+  // quem abre um convite pode estar deslogado ou com outra conta
+  if (rota === "/convite") return permitir;
+
   if (sessao.estado === "anonimo") {
     return rota === "/login" ? permitir : redirecionar("/login");
   }
+
+  // criar a primeira senha vale mesmo se a empresa estiver inativa
+  if (rota === "/convite/senha") return permitir;
 
   if (sessao.estado === "sem_acesso") {
     return rota === "/sem-acesso" ? permitir : redirecionar("/sem-acesso");
