@@ -8,7 +8,12 @@ const nextConfig: NextConfig = {
   serverExternalPackages: ["@sparticuz/chromium", "playwright-core"],
   outputFileTracingIncludes: {
     // em padrão glob, colchetes não valem como texto: por isso o asterisco
-    "/api/relatorios/*/pdf": ["./node_modules/@sparticuz/chromium/bin/**"],
+    "/api/relatorios/*/pdf": [
+      "./node_modules/@sparticuz/chromium/bin/**",
+      // o Playwright lê este arquivo ao ser carregado, num caminho que o rastreamento
+      // não enxerga; sem ele a rota inteira responde 500
+      "./node_modules/playwright-core/browsers.json",
+    ],
   },
   // o envio da logo (até 2 MB) passa do limite padrão de 1 MB das ações
   experimental: { serverActions: { bodySizeLimit: "3mb" } },
