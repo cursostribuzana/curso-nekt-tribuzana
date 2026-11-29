@@ -6,6 +6,7 @@ import { Suspense } from "react";
 
 import { AbaBusca } from "@/components/cliente/aba-busca";
 import { AbaCampanhas } from "@/components/cliente/aba-campanhas";
+import { AbaCriativos } from "@/components/cliente/aba-criativos";
 import { AbaPlataforma, AbaResumo, type PropsDeAba } from "@/components/cliente/aba-midia";
 import { AbaRelatorios } from "@/components/cliente/aba-relatorios";
 import { AbaSite } from "@/components/cliente/aba-site";
@@ -38,6 +39,8 @@ function Conteudo({ estado, ...props }: PropsDeAba & { estado: EstadoCliente }) 
       return <AbaPlataforma {...completas} />;
     case "campanhas":
       return <AbaCampanhas {...completas} />;
+    case "criativos":
+      return <AbaCriativos {...completas} />;
     case "site":
       return <AbaSite {...completas} />;
     case "busca":
@@ -126,7 +129,10 @@ export default async function PaginaCliente({ params, searchParams }: Props) {
       <Abas ativa={estado.aba} />
 
       {/* a chave faz o esqueleto aparecer a cada troca de aba ou período */}
-      <Suspense key={`${estado.aba}-${periodo.inicio}-${periodo.fim}-${estado.plataforma}`} fallback={<Esqueleto />}>
+      <Suspense
+        key={`${estado.aba}-${estado.visao}-${periodo.inicio}-${periodo.fim}-${estado.plataforma}`}
+        fallback={<Esqueleto />}
+      >
         <Conteudo
           clienteId={id}
           periodo={periodo}

@@ -74,6 +74,33 @@ export function FiltroPlataforma({ ativa }: { ativa: Plataforma | null }) {
   );
 }
 
+/** Galeria ou Desempenho, dentro da aba Criativos. */
+export function VisaoDosCriativos({ ativa }: { ativa: "galeria" | "desempenho" }) {
+  const endereco = useEndereco();
+  const opcoes = [
+    { valor: "galeria", rotulo: "Galeria" },
+    { valor: "desempenho", rotulo: "Desempenho" },
+  ] as const;
+  return (
+    <div role="group" aria-label="Seção dos criativos" className="bg-muted inline-flex rounded-lg p-1">
+      {opcoes.map((o) => (
+        <Link
+          key={o.valor}
+          href={endereco({ visao: o.valor === "galeria" ? null : o.valor })}
+          scroll={false}
+          aria-current={o.valor === ativa ? "true" : undefined}
+          className={cn(
+            "text-muted-foreground rounded-md px-4 py-1.5 text-sm font-medium whitespace-nowrap",
+            o.valor === ativa && "bg-card text-foreground shadow-sm",
+          )}
+        >
+          {o.rotulo}
+        </Link>
+      ))}
+    </div>
+  );
+}
+
 /** Aviso de que as tabelas mostram um único dia, com o botão de voltar. */
 export function DiaEscolhido({ rotulo }: { rotulo: string }) {
   const endereco = useEndereco();

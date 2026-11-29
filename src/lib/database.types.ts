@@ -128,6 +128,285 @@ export type Database = {
         }
         Relationships: []
       }
+      ads_criativos: {
+        Row: {
+          anuncio_criado_em: string | null
+          anuncio_id: string | null
+          anuncio_nome: string | null
+          anuncio_status: string | null
+          atualizado_em: string | null
+          campanha_id: string | null
+          campanha_nome: string | null
+          chave: string
+          cliente_id: string | null
+          cliente_nome: string | null
+          conjunto_id: string | null
+          conjunto_nome: string | null
+          conta_id: string | null
+          conversoes_total: number | null
+          criativo_id: string | null
+          criativo_nome: string | null
+          cta: string | null
+          formato: string | null
+          imagem_url: string | null
+          impressoes_total: number | null
+          instagram_permalink: string | null
+          investimento_total: number | null
+          midias: string | null
+          miniatura_128_url: string | null
+          miniatura_url: string | null
+          plataforma: string | null
+          previa_url: string | null
+          primeira_data: string | null
+          qtd_midias: number | null
+          texto: string | null
+          tipo_destino: string | null
+          titulo: string | null
+          ultima_data: string | null
+          url_destino: string | null
+          video_id: string | null
+        }
+        Insert: {
+          anuncio_criado_em?: string | null
+          anuncio_id?: string | null
+          anuncio_nome?: string | null
+          anuncio_status?: string | null
+          atualizado_em?: string | null
+          campanha_id?: string | null
+          campanha_nome?: string | null
+          chave: string
+          cliente_id?: string | null
+          cliente_nome?: string | null
+          conjunto_id?: string | null
+          conjunto_nome?: string | null
+          conta_id?: string | null
+          conversoes_total?: number | null
+          criativo_id?: string | null
+          criativo_nome?: string | null
+          cta?: string | null
+          formato?: string | null
+          imagem_url?: string | null
+          impressoes_total?: number | null
+          instagram_permalink?: string | null
+          investimento_total?: number | null
+          midias?: string | null
+          miniatura_128_url?: string | null
+          miniatura_url?: string | null
+          plataforma?: string | null
+          previa_url?: string | null
+          primeira_data?: string | null
+          qtd_midias?: number | null
+          texto?: string | null
+          tipo_destino?: string | null
+          titulo?: string | null
+          ultima_data?: string | null
+          url_destino?: string | null
+          video_id?: string | null
+        }
+        Update: {
+          anuncio_criado_em?: string | null
+          anuncio_id?: string | null
+          anuncio_nome?: string | null
+          anuncio_status?: string | null
+          atualizado_em?: string | null
+          campanha_id?: string | null
+          campanha_nome?: string | null
+          chave?: string
+          cliente_id?: string | null
+          cliente_nome?: string | null
+          conjunto_id?: string | null
+          conjunto_nome?: string | null
+          conta_id?: string | null
+          conversoes_total?: number | null
+          criativo_id?: string | null
+          criativo_nome?: string | null
+          cta?: string | null
+          formato?: string | null
+          imagem_url?: string | null
+          impressoes_total?: number | null
+          instagram_permalink?: string | null
+          investimento_total?: number | null
+          midias?: string | null
+          miniatura_128_url?: string | null
+          miniatura_url?: string | null
+          plataforma?: string | null
+          previa_url?: string | null
+          primeira_data?: string | null
+          qtd_midias?: number | null
+          texto?: string | null
+          tipo_destino?: string | null
+          titulo?: string | null
+          ultima_data?: string | null
+          url_destino?: string | null
+          video_id?: string | null
+        }
+        Relationships: []
+      }
+      ads_criativos_diario: {
+        Row: {
+          alcance: number | null
+          anuncio_id: string | null
+          anuncio_nome: string | null
+          atualizado_em: string | null
+          campanha_id: string | null
+          campanha_nome: string | null
+          chave: string
+          cliente_id: string | null
+          cliente_nome: string | null
+          cliques: number | null
+          cliques_todos: number | null
+          conjunto_id: string | null
+          conjunto_nome: string | null
+          conta_id: string | null
+          conversoes: number | null
+          cpc: number | null
+          cpm: number | null
+          criativo_id: string | null
+          ctr: number | null
+          custo_por_conversao: number | null
+          data: string | null
+          engajamento_post: number | null
+          frequencia: number | null
+          impressoes: number | null
+          investimento: number | null
+          moeda: string | null
+          plataforma: string | null
+          ranking_conversao: string | null
+          ranking_engajamento: string | null
+          ranking_qualidade: string | null
+          roas: number | null
+          valor_conversoes: number | null
+          video_p100: number | null
+          video_p25: number | null
+          video_p50: number | null
+          video_p75: number | null
+          video_reproducoes: number | null
+          video_thruplay: number | null
+        }
+        Insert: {
+          alcance?: number | null
+          anuncio_id?: string | null
+          anuncio_nome?: string | null
+          atualizado_em?: string | null
+          campanha_id?: string | null
+          campanha_nome?: string | null
+          chave: string
+          cliente_id?: string | null
+          cliente_nome?: string | null
+          cliques?: number | null
+          cliques_todos?: number | null
+          conjunto_id?: string | null
+          conjunto_nome?: string | null
+          conta_id?: string | null
+          conversoes?: number | null
+          cpc?: number | null
+          cpm?: number | null
+          criativo_id?: string | null
+          ctr?: number | null
+          custo_por_conversao?: number | null
+          data?: string | null
+          engajamento_post?: number | null
+          frequencia?: number | null
+          impressoes?: number | null
+          investimento?: number | null
+          moeda?: string | null
+          plataforma?: string | null
+          ranking_conversao?: string | null
+          ranking_engajamento?: string | null
+          ranking_qualidade?: string | null
+          roas?: number | null
+          valor_conversoes?: number | null
+          video_p100?: number | null
+          video_p25?: number | null
+          video_p50?: number | null
+          video_p75?: number | null
+          video_reproducoes?: number | null
+          video_thruplay?: number | null
+        }
+        Update: {
+          alcance?: number | null
+          anuncio_id?: string | null
+          anuncio_nome?: string | null
+          atualizado_em?: string | null
+          campanha_id?: string | null
+          campanha_nome?: string | null
+          chave?: string
+          cliente_id?: string | null
+          cliente_nome?: string | null
+          cliques?: number | null
+          cliques_todos?: number | null
+          conjunto_id?: string | null
+          conjunto_nome?: string | null
+          conta_id?: string | null
+          conversoes?: number | null
+          cpc?: number | null
+          cpm?: number | null
+          criativo_id?: string | null
+          ctr?: number | null
+          custo_por_conversao?: number | null
+          data?: string | null
+          engajamento_post?: number | null
+          frequencia?: number | null
+          impressoes?: number | null
+          investimento?: number | null
+          moeda?: string | null
+          plataforma?: string | null
+          ranking_conversao?: string | null
+          ranking_engajamento?: string | null
+          ranking_qualidade?: string | null
+          roas?: number | null
+          valor_conversoes?: number | null
+          video_p100?: number | null
+          video_p25?: number | null
+          video_p50?: number | null
+          video_p75?: number | null
+          video_reproducoes?: number | null
+          video_thruplay?: number | null
+        }
+        Relationships: []
+      }
+      ads_criativos_miniaturas: {
+        Row: {
+          anuncio_id: string
+          atualizado_em: string
+          bytes: number | null
+          chave: string
+          cliente_id: string
+          content_type: string | null
+          criativo_id: string | null
+          salvo_em: string | null
+          storage_path: string | null
+          tentativas: number
+          ultimo_erro: string | null
+        }
+        Insert: {
+          anuncio_id: string
+          atualizado_em?: string
+          bytes?: number | null
+          chave: string
+          cliente_id: string
+          content_type?: string | null
+          criativo_id?: string | null
+          salvo_em?: string | null
+          storage_path?: string | null
+          tentativas?: number
+          ultimo_erro?: string | null
+        }
+        Update: {
+          anuncio_id?: string
+          atualizado_em?: string
+          bytes?: number | null
+          chave?: string
+          cliente_id?: string
+          content_type?: string | null
+          criativo_id?: string | null
+          salvo_em?: string | null
+          storage_path?: string | null
+          tentativas?: number
+          ultimo_erro?: string | null
+        }
+        Relationships: []
+      }
       campanhas_config: {
         Row: {
           atualizado_em: string
@@ -1210,6 +1489,33 @@ export type Database = {
           investimento: number
           plataforma: string
           tipo_conversao: string
+        }[]
+      }
+      ads_criativos_desempenho: {
+        Args: { p_cliente: string; p_fim: string; p_inicio: string }
+        Returns: {
+          anuncio_id: string
+          anuncio_nome: string
+          campanha_id: string
+          campanha_nome: string
+          cliques: number
+          conjunto_nome: string
+          contagem_disponivel: boolean
+          conversoes: number
+          dias_com_entrega: number
+          engajamento: number
+          impressoes: number
+          investimento: number
+          ranking_conversao: string
+          ranking_engajamento: string
+          ranking_qualidade: string
+          tipo_conversao: string
+          video_p100: number
+          video_p25: number
+          video_p50: number
+          video_p75: number
+          video_reproducoes: number
+          video_thruplay: number
         }[]
       }
       ads_dia_semana: {

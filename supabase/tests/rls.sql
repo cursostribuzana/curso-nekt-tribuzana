@@ -1,5 +1,5 @@
 -- =====================================================================
--- Teste de isolamento por papel. Rodar depois das migrações 01 a 06.
+-- Teste de isolamento por papel. Rodar depois de todas as migrações.
 -- Tudo acontece numa transação desfeita no final: nada fica gravado.
 -- Se alguma regra falhar, o script para com a mensagem "FALHOU: ...".
 -- As conferências não dependem de quantos registros reais já existem.
@@ -46,7 +46,8 @@ values ('conexorama', 'inicial', true, 'modelo/teste');
 
 insert into storage.objects (bucket_id, name) values
   ('logos', 'conexorama/teste.png'), ('logos', 'tribuzana/teste.png'),
-  ('relatorios', 'conexorama/teste.pdf'), ('relatorios', 'tribuzana/teste.pdf');
+  ('relatorios', 'conexorama/teste.pdf'), ('relatorios', 'tribuzana/teste.pdf'),
+  ('criativos', 'conexorama/teste.jpg'), ('criativos', 'tribuzana/teste.jpg');
 
 -- ---------- Papel: cliente ----------
 set local role authenticated;
@@ -58,6 +59,7 @@ declare t text; n bigint; linhas integer;
 begin
   foreach t in array array[
     'ads_clientes', 'ads_campanhas_diario',
+    'ads_criativos', 'ads_criativos_diario', 'ads_criativos_miniaturas',
     'ga4_visao_geral', 'ga4_origem_trafego', 'ga4_campanhas', 'ga4_landing_pages', 'ga4_paginas',
     'ga4_eventos', 'ga4_dispositivos', 'ga4_localizacao', 'ga4_cliques_saida',
     'gsc_diario', 'gsc_consultas', 'gsc_paginas', 'gsc_dispositivos', 'gsc_paises'
@@ -70,6 +72,13 @@ begin
 
   assert not exists (select 1 from public.ads_resumo('2026-10-01', '2026-10-31', 'tribuzana')),
     'FALHOU: função devolve mídia de outra empresa';
+  assert not exists (select 1 from public.ads_criativos_desempenho('2026-07-01', '2026-11-28', 'tribuzana')),
+    'FALHOU: função devolve criativos de outra empresa';
+  assert exists (select 1 from storage.objects where bucket_id = 'criativos' and name = 'conexorama/teste.jpg'),
+    'FALHOU: cliente não vê a miniatura da própria empresa';
+  assert not exists (select 1 from storage.objects
+                     where bucket_id = 'criativos' and name not like 'conexorama/%'),
+    'FALHOU: cliente vê miniaturas de outra empresa';
   assert (select sessoes from public.site_resumo('2026-10-01', '2026-10-31', 'tribuzana')) is null,
     'FALHOU: função devolve site de outra empresa';
   assert (select count(*) from public.clientes) = 1, 'FALHOU: cliente vê outras empresas';
@@ -177,7 +186,7 @@ begin
   assert (select count(*) from public.relatorios
           where criado_por is distinct from '44444444-4444-4444-4444-444444444444') = 0,
     'FALHOU: desativado lê relatórios';
-  assert (select count(*) from storage.objects where bucket_id in ('logos', 'relatorios')) = 0,
+  assert (select count(*) from storage.objects where bucket_id in ('logos', 'relatorios', 'criativos')) = 0,
     'FALHOU: desativado lê arquivos';
 end
 $$;
@@ -195,7 +204,7 @@ begin
   assert (select count(*) from public.perfis) = 1, 'FALHOU: agência lê outros perfis';
   assert (select count(*) from public.ia_geracoes) = 0, 'FALHOU: agência lê custos';
   assert (select count(*) from public.saude_acesso()
-          where rls_ligada and tem_politica and tem_leitura) = 16,
+          where rls_ligada and tem_politica and tem_leitura) = 18,
     'FALHOU: alguma tabela da Nekt sem RLS, política ou permissão';
 
   select sum(investimento) into soma_funcao
@@ -254,6 +263,13 @@ begin
   end;
 
   -- exercita as demais funções de agregação
+  select sum(investimento) into soma_funcao
+    from public.ads_criativos_desempenho('2026-10-01', '2026-10-31', 'conexorama');
+  select sum(investimento) into soma_tabela from public.ads_criativos_diario
+    where cliente_id = 'conexorama' and data >= '2026-10-01' and data < '2026-11-01'
+      and atualizado_em = (select max(atualizado_em) from public.ads_criativos_diario);
+  assert soma_funcao = soma_tabela, 'FALHOU: ads_criativos_desempenho diverge da tabela';
+
   perform * from public.ads_diario('2026-10-01', '2026-10-31', 'conexorama');
   perform * from public.ads_campanhas('2026-10-01', '2026-10-31', 'conexorama');
   perform * from public.ads_dia_semana('2026-10-01', '2026-10-31', 'conexorama');

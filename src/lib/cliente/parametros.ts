@@ -8,6 +8,7 @@ export const ABAS = [
   { id: "google", rotulo: "Google Ads" },
   { id: "meta", rotulo: "Meta Ads" },
   { id: "campanhas", rotulo: "Campanhas" },
+  { id: "criativos", rotulo: "Criativos" },
   { id: "site", rotulo: "Site" },
   { id: "busca", rotulo: "Busca orgânica" },
   { id: "relatorios", rotulo: "Relatórios" },
@@ -23,6 +24,8 @@ export type EstadoCliente = {
   dia: DataISO | null;
   filtroConsulta: string;
   filtroPagina: string;
+  /** seção da aba Criativos */
+  visao: "galeria" | "desempenho";
 };
 
 type Parametros = Record<string, string | string[] | undefined>;
@@ -41,6 +44,7 @@ export function lerEstado(parametros: Parametros, periodo: Periodo): EstadoClien
     dia: ehDataValida(dia) && dia >= periodo.inicio && dia <= periodo.fim ? dia : null,
     filtroConsulta: texto(parametros.busca).slice(0, 100),
     filtroPagina: texto(parametros.pagina).slice(0, 200),
+    visao: texto(parametros.visao) === "desempenho" ? "desempenho" : "galeria",
   };
 }
 

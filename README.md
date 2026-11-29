@@ -25,12 +25,30 @@ Não há serviço de e-mail. Em `/admin/usuarios`, o admin cria o convite e o pa
 
 ## Página do cliente
 
-`/clientes/{id}` com as abas Resumo, Google Ads, Meta Ads, Campanhas, Site, Busca orgânica e
-Relatórios. Período, plataforma, aba, dia escolhido e filtros de texto ficam na URL.
+`/clientes/{id}` com as abas Resumo, Google Ads, Meta Ads, Campanhas, Criativos, Site, Busca
+orgânica e Relatórios. Período, plataforma, aba, seção dos criativos, dia escolhido e filtros de
+texto ficam na URL.
 
 - Conversões de tipos diferentes nunca são somadas: os gráficos e o funil mostram um tipo por vez.
 - Clicar num dia do gráfico (ou escolher em "Dia das tabelas") filtra as tabelas.
 - O usuário cliente não vê links de configuração nem alertas de gestão, só avisos de atraso.
+
+## Criativos
+
+Aba só com anúncios do Meta Ads (o Google Ads não envia criativos).
+
+- **Galeria:** miniatura, textos, métricas com variação, retenção dos vídeos, avaliação do Meta e
+  link para o Instagram. Sem link público, o botão abre a imagem.
+- **Desempenho:** situação de cada criativo, o que melhorou, o que piorou, comparativo e "Onde e
+  como agir". As recomendações são só da equipe: não são enviadas ao usuário cliente.
+- **Regras:** fixas, sem IA, em `src/lib/criativos/analise.ts` (limites em `LIMITES`), e explicadas
+  na própria tela.
+- **Dados:** `ads_criativos` e `ads_criativos_diario` (Nekt) pela função `ads_criativos_desempenho`.
+- **Miniaturas:** bucket privado `criativos`, preenchido pela edge function
+  `salvar-miniaturas-criativos`, agendada às 06h e 08h. Sem cópia, a tela usa o endereço do Meta,
+  que vence em poucos dias.
+- A edge function e as migrações que criaram essas tabelas foram aplicadas direto no Supabase e
+  ainda não estão neste repositório.
 
 ## Relatórios em PDF
 
